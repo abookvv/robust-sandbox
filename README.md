@@ -1,2 +1,73 @@
-# robust-sandbox
-Interactive web app for exploring robust statistics, M-estimators, and outlier impact on financial portfolios and custom datasets.
+# 🛡️ Robust Sandbox
+
+**Интерактивный сервис для исследования робастных оценок**
+
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.32+-FF4B4B.svg)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+
+> Финальный проект по курсу робастных методов в статистике.  
+> Позволяет наглядно увидеть, как выбросы ломают классические оценки и как робастные методы (M-оценки, RANSAC, Theil-Sen и др.) сохраняют устойчивость.
+
+---
+
+## 🎯 О проекте
+
+**Robust Sandbox** — это интерактивный веб-сервис, который помогает разобраться в робастной статистике
+
+Пользователь может:
+- Добавлять разные типы выбросов (по X, по Y, кластерные аномалии)
+- В реальном времени сравнивать поведение классических и устойчивых методов
+- Изучать влияние аномалий на финансовые модели (CAPM-бета, портфель Марковица)
+
+### Две основные зоны
+
+| Раздел | Описание |
+|--------|----------|
+| **🏦 Финансовая лаборатория** | Готовый кейс на реальных котировках. Оценка β (CAPM) и построение портфеля минимальной дисперсии. Переключатель «Спокойный рынок» / «Симуляция чёрного лебедя» |
+| **🧪 Песочница загрязнений** | Загрузка своих данных (CSV/Excel). Генератор атак: доля загрязнения ε, тип выбросов, масштаб. Сравнение методов в реальном времени |
+
+---
+
+## ✨ Возможности
+
+### Финансовая лаборатория
+- Выбор активов (IT, нефть, золото, крипто и др.)
+- Облако точек «доходность рынка vs доходность акции»
+- Сравнение OLS vs Huber / Tukey / RANSAC при добавлении «чёрных лебедей»
+- Портфель Марковица: классическая ковариация vs робастная (MCD)
+- Наглядное сравнение весов активов
+
+### Песочница загрязнений
+- Drag-and-drop загрузка CSV / Excel
+- Ползунки:
+  - Доля загрязнения ε (0–50%)
+  - Тип: вертикальные выбросы (Y), точки высокой рычажности (X), кластерные аномалии
+  - Масштаб выброса (в σ или MAD)
+- Одновременное отображение линий регрессии нескольких методов
+- Таблица метрик: коэффициенты, ошибка на чистой выборке, доля помеченных выбросов
+
+### Методы
+- OLS (обычный МНК)
+- L1 / LAD
+- Huber M-estimator
+- Tukey Bisquare
+- Theil-Sen
+- RANSAC
+- Minimum Covariance Determinant (MCD) для ковариации
+
+---
+
+## 🚀 Быстрый старт
+
+```bash
+git clone https://github.com/abookvv/robust-sandbox.git
+cd robust-sandbox
+
+python -m venv .venv
+source .venv/bin/activate          # Linux / macOS
+# .venv\Scripts\activate           # Windows
+
+pip install -r requirements.txt
+streamlit run app/main.py
